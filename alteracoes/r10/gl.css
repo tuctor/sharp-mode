@@ -1,0 +1,28 @@
+/* ===== Brilho com significado: aceso = está acontecendo agora; chapado = parado ===== */
+.app,.app.theme-preto,.sfx,.smf{--r7-glow-btn:0 0 0 0 #0000;--r7-glow-sel:0 0 0 0 #0000;--r7-glow-bar:0 0 0 0 #0000}
+/* botões: chapados em repouso, pulso ao tocar (entra em 60 ms, apaga em 320 ms) */
+.app.theme-preto .btn-white,.app.theme-preto .sfx-hold,.sfx .sfx-hold:not(.soft),.smf-bt button:first-child{box-shadow:0 0 0 0 #fff0!important;transition:transform 90ms ease-out,box-shadow .32s ease-out,background-color .2s,border-color .2s!important}
+.app.theme-preto .btn-white:not(:disabled):active,.smf-bt button:first-child:active{box-shadow:0 0 26px rgba(255,255,255,.42)!important;transition-duration:90ms,60ms!important}
+.app.theme-preto .sfx-hold.down,.sfx .sfx-hold.down{box-shadow:0 0 30px rgba(255,255,255,.42)!important;transition-duration:.25s,.2s!important}
+.app.theme-preto .ex-daily .btn-white:not(:disabled):active{box-shadow:0 0 26px rgba(255,106,43,.5)!important}
+/* seleção e barras: só contorno e cor */
+.app :is(.r7-rank-tile[aria-current=true],.r7-card.act,.r7-card-bar i,.r7-meter>span[data-on]){box-shadow:none!important}
+.app .r7-dot.on.act{filter:none}
+.app.theme-preto .badge-svg:not(.locked){filter:none!important}
+.app .r7-option[aria-pressed=true]{box-shadow:none!important}
+.app .r7-option.is-playing[aria-pressed=true]{box-shadow:0 0 18px rgba(255,255,255,.3)!important}
+/* timer rodando: halo em volta do anel, apaga ao pausar */
+.sfx-orb:before,.sfx-stage:before{content:"";position:absolute;inset:-27%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .7s ease-in-out;background:radial-gradient(closest-side,rgba(255,255,255,.02) 0,rgba(255,255,255,.05) 44%,rgba(255,255,255,.27) 57.5%,rgba(255,255,255,.11) 67%,rgba(255,255,255,.035) 82%,transparent)}
+.theme-claro .sfx-orb:before{display:none}
+.sfx-orb.lit:before,.sfx.lit:not(.paused) .sfx-stage:before{opacity:1;animation:g-live 5s 1s ease-in-out infinite}
+@keyframes g-live{50%{opacity:.66}}
+/* roseta: o halo cresce com a nota */
+.app .r7-halo{inset:-22%;background:radial-gradient(closest-side,rgba(255,255,255,calc(.24*var(--hp,0)*var(--hp,0))) 0,rgba(255,255,255,calc(.17*var(--hp,0)*var(--hp,0))) 48%,rgba(255,255,255,calc(.05*var(--hp,0))) 74%,transparent)}
+.theme-claro .r7-halo{display:none}
+/* laranja: flash quando algo é concluído, depois chapado */
+@keyframes g-done{0%{box-shadow:0 0 0 0 rgba(255,106,43,0)}25%{box-shadow:0 0 22px 3px rgba(255,106,43,.75)}100%{box-shadow:0 0 0 0 rgba(255,106,43,0)}}
+.sm-dot.hit{animation:g-done .6s ease-out!important}
+.check-circle.checked{animation:m-check .36s cubic-bezier(.3,1.7,.5,1),g-done .6s ease-out}
+.app .m-step.m-step .sm-options .sm-option.right.right{box-shadow:none!important;animation:m-right .5s cubic-bezier(.3,1.6,.5,1),g-done .8s ease-out}
+.smf-toast li.up i{box-shadow:none;animation:g-done .9s .4s ease-out}
+@media(prefers-reduced-motion:reduce){.app *,.app *:before,.sfx *,.sfx *:before,.smf-toast *{animation:none!important}}
